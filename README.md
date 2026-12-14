@@ -93,4 +93,5 @@ A code review fixed several bugs without changing the design:
 - **Dangling pointer:** beast threads received `&i`, a loop variable that goes out of scope. They now receive the index by value.
 - **Shutdown:** `active = 1` assigned instead of comparing, so shutdown cancelled threads that were never started.
 - **Shared memory sizing:** the client resized the manager object instead of its own slot, and the connection table was cleared with 4 bytes instead of its full size.
+- **Linking:** shared globals were defined in the headers, which GCC 10+ rejects (`-fno-common`). They are now declared `extern` and defined once.
 - **Build hygiene:** committed binaries removed, and a top-level Makefile and CI build added.
