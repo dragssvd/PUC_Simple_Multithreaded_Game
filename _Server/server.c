@@ -10,6 +10,7 @@
 #include <pthread.h>
 #include <semaphore.h>
 #include <math.h>
+#include <stdint.h>
 
 #include "server.h"
 
@@ -279,7 +280,7 @@ void* next_round(void* nothing)
         //COIN COLLISIONS
         for(int i=0; i<MAX_PLAYERS; i++)
         {
-            if(player_move[i]=1)
+            if(player_move[i]==1)
             {
                 pthread_mutex_lock(&game.game_mutx);
 
@@ -358,9 +359,9 @@ void* next_round(void* nothing)
                         game.players_shm[i]->pos.y=game.players_shm[i]->spawn.y;
                         
 
-                        if(game.players_shm[i]->carried!=0)
+                        if(coins_dropped!=0)
                         {
-                        board[new_x][new_y]='D';
+                        board[new_y][new_x]='D';
 
                         for(int i=0; i<MAX_TREASURES; i++)
                         {
@@ -411,7 +412,7 @@ void* next_round(void* nothing)
                         game.players_shm[j]->pos.x=game.players_shm[j]->spawn.x;
                         game.players_shm[j]->pos.y=game.players_shm[j]->spawn.y;
                         
-                        board[new_x][new_y]='D';
+                        board[new_y][new_x]='D';
 
                         for(int i=0; i<MAX_TREASURES; i++)
                         {
@@ -513,7 +514,7 @@ void* next_round(void* nothing)
 }
 
 void* beast_move(void* id){
-    int new_id= *(int*)id;
+    int new_id=(int)(intptr_t)id;
 
     while(1)
     {
@@ -698,7 +699,7 @@ void* make_actions(void* nothing){
 
                     game.beasts[i].active=1;
                     pthread_mutex_unlock(&game.game_mutx);
-                    pthread_create(&game.beasts[i].beast,NULL,&beast_move,&i);
+                    pthread_create(&game.beasts[i].beast,NULL,&beast_move,(void*)(intptr_t)i);
                     break;
                 }
             }

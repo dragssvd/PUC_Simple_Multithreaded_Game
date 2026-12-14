@@ -68,7 +68,7 @@ int main()
     int pfd = shm_open(name, O_CREAT | O_RDWR, 0600);
     if (pfd < 0) {perror("shm_open"); return 1;}
 
-    err = ftruncate(fd, sizeof(struct player_t));
+    err = ftruncate(pfd, sizeof(struct player_t));
     if (err < 0) {perror("ftruncate"); return 1;}
 
     player= mmap(NULL, sizeof(struct player_t), PROT_READ | PROT_WRITE, MAP_SHARED, pfd, 0);

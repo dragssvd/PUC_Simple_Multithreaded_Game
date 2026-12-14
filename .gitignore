@@ -1,0 +1,5 @@
+*.o
+_Server/main
+_Player/main
+.DS_Store
+.vscode/
