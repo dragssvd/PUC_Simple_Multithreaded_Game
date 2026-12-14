@@ -12,6 +12,10 @@
 
 #include "player.h"
 
+struct player_t *player;
+struct connection_manager_t *connection_manager;
+pthread_t board, actions;
+
 
 
 //PLAN

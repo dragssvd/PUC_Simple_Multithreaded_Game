@@ -45,15 +45,17 @@ struct player_t
 
     sem_t sender;
     sem_t reciever;
-} * player;
+};
+extern struct player_t *player;
 
 struct connection_manager_t
 {
     int connected_players[MAX_PLAYERS];
-} * connection_manager;
+};
+extern struct connection_manager_t *connection_manager;
 
 //THREADS SETUP
-pthread_t board, actions;
+extern pthread_t board, actions;
 
 void* draw_board(void* nothing);
 

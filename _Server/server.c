@@ -15,6 +15,9 @@
 #include "server.h"
 
 struct game_t game;
+char board[MAP_HEIGHT][MAP_WIDTH];
+char bush_tab[MAP_HEIGHT][MAP_WIDTH];
+sem_t terminal_sem;
 
 //mnt/c/users/drags/desktop/studia/s3/projekty/projekt3
 //26 13
