@@ -31,7 +31,7 @@ int main()
     
 
     //MANAGER SETUP
-    memset(connection_manager->connected_players,0,sizeof(connection_manager->connected_players));
+    memset(connection_manager->connected_players,0,MAX_PLAYERS);
 
     //BOARD SETUP
     read_file();
@@ -102,7 +102,7 @@ int main()
     //ENDGAME
     for (int i = 0; i < MAX_BEASTS; i++)
     {
-        if (game.beasts[i].active == 1)
+        if (game.beasts[i].active = 1)
         {
             sem_destroy(&game.beasts[i].sender);
             sem_destroy(&game.beasts[i].reciever);

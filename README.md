@@ -84,14 +84,13 @@ make run-player      # terminals 2–5
 
 macOS isn't supported: it doesn't implement unnamed process-shared semaphores (`sem_init` with `pshared=1`).
 
-## Bug fixes
+## Known issues
 
-A code review fixed several bugs without changing the design:
-- **Coin collision ran for every player:** `if (player_move[i] = 1)` assigned instead of comparing, so it ran for disconnected players too and read `board[-1][-1]`.
-- **Dropped coins never appeared:** after a beast kill, coins were zeroed before the "did they carry anything?" check.
-- **Drop marker written to the wrong cell:** `board[x][y]` was used instead of `board[y][x]`, which wrote out of bounds on the 53×27 map.
-- **Dangling pointer:** beast threads received `&i`, a loop variable that goes out of scope. They now receive the index by value.
-- **Shutdown:** `active = 1` assigned instead of comparing, so shutdown cancelled threads that were never started.
-- **Shared memory sizing:** the client resized the manager object instead of its own slot, and the connection table was cleared with 4 bytes instead of its full size.
-- **Linking:** shared globals were defined in the headers, which GCC 10+ rejects (`-fno-common`). They are now declared `extern` and defined once.
-- **Build hygiene:** committed binaries removed, and a top-level Makefile and CI build added.
+The game code is kept as originally written. A code review found these issues:
+- **Coin collision runs for every player:** `if (player_move[i] = 1)` assigns instead of comparing, so it also runs for disconnected players and reads `board[-1][-1]`.
+- **Dropped coins never appear:** after a beast kill, coins are zeroed before the "did they carry anything?" check.
+- **Drop marker written to the wrong cell:** the `D` marker goes to `board[x][y]` instead of `board[y][x]`, which can write out of bounds on the 53×27 map.
+- **Race on beast start-up:** beast threads receive `&i`, a pointer to a loop variable that goes out of scope.
+- **Shutdown:** `active = 1` assigns instead of comparing, so shutdown cancels beast threads that were never started.
+- **Shared-memory sizing:** the client resizes the manager object instead of its own slot, and the connection table is cleared with 4 bytes instead of its full size.
+- **Linking:** shared globals are defined in the headers, which GCC 10+ rejects by default, so the top-level Makefile builds with `-fcommon`.

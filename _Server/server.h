@@ -82,14 +82,13 @@ struct game_t
     struct treasure_t treasures[MAX_TREASURES];
 
     pthread_mutex_t game_mutx;
-};
-extern struct game_t game;
+} game;
 
-extern char board[MAP_HEIGHT][MAP_WIDTH];
-extern char bush_tab[MAP_HEIGHT][MAP_WIDTH];
+char board[MAP_HEIGHT][MAP_WIDTH];
+char bush_tab[MAP_HEIGHT][MAP_WIDTH];
 
 
-extern sem_t terminal_sem;
+sem_t terminal_sem;
 
 struct connection_manager_t
 {
